@@ -1,0 +1,29 @@
+# OctavoMD
+
+> OctavoMD is a free, private Markdown (.md) viewer for Windows, macOS, Linux, Android and the web. It renders GitHub-flavored Markdown, KaTeX math, Mermaid diagrams and syntax-highlighted code, opens single files or whole folders in tabs, and reloads live when files change. Documents are rendered locally and never uploaded. Created by Ameen Ul Haq.
+
+Key facts:
+- Price: free, no account, no ads.
+- Platforms: Windows 10/11 (.exe, .msi), macOS Apple Silicon and Intel (.dmg), Linux x86-64 (.AppImage, .deb, .rpm), Android 7+ (.apk), and an installable web app (PWA). No iOS app yet; iPhone and iPad users can use the web app.
+- It is a viewer, not an editor.
+- Built with Tauri 2 (Rust), React and TypeScript. Interface languages: English, Urdu, Arabic, Spanish, French, German, Chinese, Hindi, with right-to-left text support.
+- Early releases are not code-signed, so Windows SmartScreen and macOS Gatekeeper may show a warning on first launch.
+
+## Links
+- [Home and downloads](https://octavomd.ameenulhaq.com/): installers for every platform and the FAQ
+- [Web app](https://octavomd.ameenulhaq.com/app/): use OctavoMD in the browser, no install
+- [Source code](https://github.com/ameen-ulhaq/octavomd): repository, README and issue tracker
+- [All releases](https://github.com/ameen-ulhaq/octavomd/releases): version history and every version with its installers
+- [Latest release](https://github.com/ameen-ulhaq/octavomd/releases/latest): newest installers
+
+## Direct download links (always the latest version)
+- Windows installer: https://github.com/ameen-ulhaq/octavomd/releases/latest/download/OctavoMD-windows-x64-setup.exe
+- Windows MSI: https://github.com/ameen-ulhaq/octavomd/releases/latest/download/OctavoMD-windows-x64.msi
+- macOS universal DMG: https://github.com/ameen-ulhaq/octavomd/releases/latest/download/OctavoMD-macos-universal.dmg
+- Linux AppImage: https://github.com/ameen-ulhaq/octavomd/releases/latest/download/OctavoMD-linux-x86_64.AppImage
+- Linux .deb: https://github.com/ameen-ulhaq/octavomd/releases/latest/download/OctavoMD-linux-amd64.deb
+- Linux .rpm: https://github.com/ameen-ulhaq/octavomd/releases/latest/download/OctavoMD-linux-x86_64.rpm
+- Android APK: https://github.com/ameen-ulhaq/octavomd/releases/latest/download/OctavoMD-android.apk
+
+## Creator
+- [Ameen Ul Haq](https://ameenulhaq.com/): Technical Lead and full-stack developer, Karachi, Pakistan

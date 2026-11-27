@@ -3,13 +3,102 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OctavoMD — the Markdown viewer for every platform</title>
-<meta name="description" content="OctavoMD is a fast, private Markdown viewer for Windows, macOS, Linux, Android and the web. GitHub-flavored Markdown, math, Mermaid diagrams, tabs, folders, search and live reload. Files never leave your device.">
-<meta property="og:title" content="OctavoMD — Markdown viewer for every platform">
-<meta property="og:description" content="Fast, private, offline. Windows, macOS, Linux, Android and web.">
-<meta property="og:image" content="assets/shot-light.webp">
+<title>OctavoMD — Free Markdown Viewer for Windows, Mac, Linux, Android &amp; Web</title>
+<meta name="description" content="OctavoMD is a free, private Markdown (.md) viewer for Windows, macOS, Linux, Android and the web. GitHub-flavored Markdown, math, Mermaid diagrams, folders, tabs, search and live reload. Files never leave your device.">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Ameen Ul Haq">
+<link rel="canonical" href="https://octavomd.ameenulhaq.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OctavoMD">
+<meta property="og:url" content="https://octavomd.ameenulhaq.com/">
+<meta property="og:title" content="OctavoMD — Free Markdown Viewer for Every Platform">
+<meta property="og:description" content="Open .md files and folders with GitHub-quality rendering, math and diagrams. Windows, macOS, Linux, Android and web. Free, private, offline.">
+<meta property="og:image" content="https://octavomd.ameenulhaq.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OctavoMD rendering a Markdown document with math, a table and a diagram">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="OctavoMD — Free Markdown Viewer for Every Platform">
+<meta name="twitter:description" content="Free, private Markdown viewer for Windows, macOS, Linux, Android and web.">
+<meta name="twitter:image" content="https://octavomd.ameenulhaq.com/assets/og-image.png">
 <meta name="theme-color" content="#4f46e5">
 <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+<link rel="manifest" href="app/manifest.webmanifest">
+<link rel="alternate" type="text/plain" href="https://octavomd.ameenulhaq.com/llms.txt" title="LLM-readable summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://ameenulhaq.com/#person",
+      "name": "Ameen Ul Haq",
+      "url": "https://ameenulhaq.com/",
+      "jobTitle": "Technical Lead and Full-Stack Developer",
+      "sameAs": ["https://github.com/ameen-ulhaq"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://octavomd.ameenulhaq.com/#website",
+      "url": "https://octavomd.ameenulhaq.com/",
+      "name": "OctavoMD",
+      "description": "Free, private Markdown viewer for Windows, macOS, Linux, Android and the web.",
+      "inLanguage": "en",
+      "publisher": { "@id": "https://ameenulhaq.com/#person" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://octavomd.ameenulhaq.com/#software",
+      "name": "OctavoMD",
+      "alternateName": "Octavo MD",
+      "description": "OctavoMD is a free, private, cross-platform Markdown viewer. It renders GitHub-flavored Markdown, KaTeX math, Mermaid diagrams and syntax-highlighted code, opens single files or whole folders in tabs, reloads live when files change, and never uploads your documents.",
+      "url": "https://octavomd.ameenulhaq.com/",
+      "applicationCategory": "UtilitiesApplication",
+      "applicationSubCategory": "Markdown viewer",
+      "operatingSystem": "Windows 10, Windows 11, macOS, Linux, Android 7+, Web browser",
+      "softwareVersion": "1.0.0",
+      "datePublished": "2026-11-27",
+      "downloadUrl": "https://github.com/ameen-ulhaq/octavomd/releases/latest",
+      "installUrl": "https://octavomd.ameenulhaq.com/#download",
+      "softwareHelp": "https://octavomd.ameenulhaq.com/#faq",
+      "codeRepository": "https://github.com/ameen-ulhaq/octavomd",
+      "screenshot": "https://octavomd.ameenulhaq.com/assets/og-image.png",
+      "image": "https://octavomd.ameenulhaq.com/assets/og-image.png",
+      "featureList": [
+        "GitHub-flavored Markdown: tables, task lists, footnotes, alerts, front-matter",
+        "KaTeX math and Mermaid diagrams",
+        "Syntax highlighting for 37 common languages",
+        "Open folders, tabs, links between files and a command palette",
+        "Live reload when a file changes on disk",
+        "Right-to-left text support and 8 interface languages",
+        "Light, dark and sepia themes, HTML export and print",
+        "Runs locally; files are never uploaded"
+      ],
+      "inLanguage": ["en", "ur", "ar", "es", "fr", "de", "zh", "hi"],
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock" },
+      "author": { "@id": "https://ameenulhaq.com/#person" },
+      "publisher": { "@id": "https://ameenulhaq.com/#person" },
+      "isPartOf": { "@id": "https://octavomd.ameenulhaq.com/#website" }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://octavomd.ameenulhaq.com/#faq",
+      "mainEntity": [
+        { "@type": "Question", "name": "What is OctavoMD?", "acceptedAnswer": { "@type": "Answer", "text": "OctavoMD is a free Markdown viewer for Windows, macOS, Linux, Android and the web. It opens .md files or whole folders and renders them like GitHub, including tables, math, Mermaid diagrams and code highlighting." } },
+        { "@type": "Question", "name": "Is OctavoMD free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. OctavoMD is free to download and use, with no account, subscription or ads." } },
+        { "@type": "Question", "name": "Does OctavoMD upload my files?", "acceptedAnswer": { "@type": "Answer", "text": "No. Documents are rendered on your own device, in the desktop or mobile app and in the browser version alike. Nothing is sent to a server, and rendered HTML is sanitized." } },
+        { "@type": "Question", "name": "Which platforms does OctavoMD support?", "acceptedAnswer": { "@type": "Answer", "text": "Windows 10 and 11 (installer and MSI), macOS on Apple Silicon and Intel (DMG), Linux (AppImage, deb and rpm), Android 7 and newer (APK), and any modern browser through the installable web app. An iOS app is not available yet; iPhone and iPad users can use the web app." } },
+        { "@type": "Question", "name": "Does OctavoMD work offline?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The desktop and Android apps work fully offline. The web app can be installed as a progressive web app and works offline after the first visit." } },
+        { "@type": "Question", "name": "Can OctavoMD render math and Mermaid diagrams?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Math is rendered with KaTeX and diagrams written in fenced mermaid code blocks are rendered as flowcharts, sequence diagrams and more." } },
+        { "@type": "Question", "name": "Does OctavoMD edit Markdown?", "acceptedAnswer": { "@type": "Answer", "text": "No. OctavoMD is a viewer and reader. It watches the file on disk and refreshes automatically, so you can keep writing in your favorite editor." } },
+        { "@type": "Question", "name": "Does OctavoMD support right-to-left languages?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Each paragraph picks its own direction, so Urdu and Arabic text displays correctly. The interface is available in English, Urdu, Arabic, Spanish, French, German, Chinese and Hindi." } },
+        { "@type": "Question", "name": "Why does Windows or macOS warn me when I open the installer?", "acceptedAnswer": { "@type": "Answer", "text": "Early releases are not yet code-signed. On Windows choose More info, then Run anyway. On macOS right-click the app and choose Open." } }
+      ]
+    }
+  ]
+}
+</script>
 <style>
 :root{--bg:#fff;--fg:#14161a;--muted:#5c6470;--line:#e4e7ec;--panel:#f6f7f9;--accent:#4f46e5;--accent2:#0ea5e9}
 @media (prefers-color-scheme:dark){:root{--bg:#0d0f13;--fg:#eef0f4;--muted:#9aa3b2;--line:#252a33;--panel:#14171d;--accent:#818cf8}}
@@ -39,18 +128,27 @@ section{padding:64px 0}h2{font-size:30px;letter-spacing:-.02em;margin:0 0 8px}.s
 .dl a.f{font-size:13.5px;padding:6px 11px;border:1px solid var(--line);border-radius:8px;text-decoration:none;background:var(--bg);color:var(--fg)}
 .dl a.f:hover{border-color:var(--accent)}.badge{font-size:11px;background:var(--accent);color:#fff;border-radius:99px;padding:2px 8px;font-weight:600}
 .note{font-size:13px;color:var(--muted);margin-top:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+code{font:.9em ui-monospace,Menlo,Consolas,monospace;background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+#about p{max-width:760px;margin:0 0 22px;font-size:17px}
+.spec{overflow-x:auto;border:1px solid var(--line);border-radius:14px}.spec table{border-collapse:collapse;width:100%;font-size:14.5px}
+.spec th,.spec td{text-align:left;padding:11px 16px;border-bottom:1px solid var(--line);vertical-align:top}.spec tr:last-child th,.spec tr:last-child td{border-bottom:0}
+.spec th{width:150px;color:var(--muted);font-weight:600;background:var(--panel)}
+.faq details{border:1px solid var(--line);border-radius:12px;padding:0 18px;margin-bottom:10px;background:var(--panel)}
+.faq summary{cursor:pointer;font-weight:600;padding:14px 0}.faq details p{margin:0 0 16px;color:var(--muted)}
 footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--muted);font-size:14px}
 kbd{font:12px ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--line);border-radius:5px;padding:1px 6px;background:var(--panel)}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <nav>
+  <nav aria-label="Main">
     <a class="brand" href="./"><img src="assets/icon.svg" alt="">OctavoMD</a><span class="sp"></span>
-    <a class="l" href="#download">Download</a><a class="l" href="#features">Features</a><a class="l" href="app/">Web app</a>
+    <a class="l" href="#download">Download</a><a class="l" href="#features">Features</a><a class="l" href="#faq">FAQ</a><a class="l" href="app/">Web app</a>
     <a class="l" href="https://github.com/ameen-ulhaq/octavomd">GitHub</a>
   </nav>
 
+  <main>
   <header class="hero">
     <h1>Read Markdown <span>beautifully</span>,<br>on every device.</h1>
     <p class="lead">A fast, private Markdown viewer for Windows, macOS, Linux, Android and the web. Open a file or a whole folder and get instant, GitHub-quality rendering. Nothing is uploaded.</p>
@@ -61,6 +159,24 @@ kbd{font:12px ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--line)
     <div class="hint" id="primary-hint">Free · No account · Works offline</div>
     <div class="shot"><img class="light" src="assets/shot-light.webp" alt="OctavoMD showing a Markdown document with math, a table and a diagram" width="1360" height="820"><img class="dark" src="assets/shot-dark.webp" alt="OctavoMD in dark mode" width="1360" height="820"></div>
   </header>
+
+  <section id="about">
+    <h2>What is OctavoMD?</h2>
+    <p>OctavoMD is a free, private Markdown viewer for Windows, macOS, Linux, Android and the web. It opens a single <code>.md</code> file or a whole folder of documents, renders them with GitHub-style formatting, math and diagrams, and refreshes automatically when a file changes. Documents are rendered on your device and are never uploaded. It was created by <a href="https://ameenulhaq.com/">Ameen Ul Haq</a>.</p>
+    <div class="spec"><table>
+      <caption class="sr">OctavoMD at a glance</caption>
+      <tbody>
+      <tr><th scope="row">Price</th><td>Free, no account</td></tr>
+      <tr><th scope="row">Platforms</th><td>Windows 10/11, macOS (Apple Silicon and Intel), Linux (x86-64), Android 7+, any modern browser</td></tr>
+      <tr><th scope="row">Installers</th><td>.exe, .msi, .dmg, .AppImage, .deb, .rpm, .apk, plus an installable web app (PWA)</td></tr>
+      <tr><th scope="row">File types</th><td>.md, .markdown, .mdown, .mkd</td></tr>
+      <tr><th scope="row">Rendering</th><td>GitHub-flavored Markdown, KaTeX math, Mermaid diagrams, 37-language syntax highlighting, front-matter</td></tr>
+      <tr><th scope="row">Languages</th><td>English, Urdu, Arabic, Spanish, French, German, Chinese, Hindi (right-to-left supported)</td></tr>
+      <tr><th scope="row">Privacy</th><td>Local rendering, no uploads, sanitized output</td></tr>
+      <tr><th scope="row">Source code</th><td><a href="https://github.com/ameen-ulhaq/octavomd">github.com/ameen-ulhaq/octavomd</a></td></tr>
+      </tbody>
+    </table></div>
+  </section>
 
   <section id="download">
     <h2>Download</h2>
@@ -79,7 +195,7 @@ kbd{font:12px ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--line)
     <h2>Everything a reader needs</h2>
     <p class="sub">Built for people who read a lot of Markdown: docs, READMEs, notes and AI-generated reports.</p>
     <div class="grid">
-      <div class="card"><h3>GitHub-flavored</h3><p>Tables, task lists, footnotes, alerts, front-matter and 190+ code languages.</p></div>
+      <div class="card"><h3>GitHub-flavored</h3><p>Tables, task lists, footnotes, alerts, front-matter and syntax highlighting for 37 common languages.</p></div>
       <div class="card"><h3>Math &amp; diagrams</h3><p>KaTeX equations and Mermaid flowcharts render right in the page.</p></div>
       <div class="card"><h3>Folders &amp; tabs</h3><p>Open a whole docs folder, follow links between files, jump with <kbd>Ctrl/⌘ K</kbd>.</p></div>
       <div class="card"><h3>Live reload</h3><p>Edit in your editor; OctavoMD updates as you save.</p></div>
@@ -87,6 +203,23 @@ kbd{font:12px ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--line)
       <div class="card"><h3>For everyone</h3><p>Right-to-left paragraphs (Urdu, Arabic), 8 interface languages, light / dark / sepia.</p></div>
     </div>
   </section>
+
+  <section id="faq">
+    <h2>Frequently asked questions</h2>
+    <p class="sub">Short answers about OctavoMD.</p>
+    <div class="faq">
+      <details open><summary>What is OctavoMD?</summary><p>OctavoMD is a free Markdown viewer for Windows, macOS, Linux, Android and the web. It opens .md files or whole folders and renders them like GitHub, including tables, math, Mermaid diagrams and code highlighting.</p></details>
+      <details><summary>Is OctavoMD free?</summary><p>Yes. It is free to download and use, with no account, subscription or ads.</p></details>
+      <details><summary>Does OctavoMD upload my files?</summary><p>No. Documents are rendered on your own device, in the desktop or mobile app and in the browser version alike. Nothing is sent to a server, and rendered HTML is sanitized.</p></details>
+      <details><summary>Which platforms does OctavoMD support?</summary><p>Windows 10 and 11 (installer and MSI), macOS on Apple Silicon and Intel (DMG), Linux (AppImage, deb and rpm), Android 7 and newer (APK), and any modern browser through the installable web app. An iOS app is not available yet; iPhone and iPad users can use the web app.</p></details>
+      <details><summary>Does OctavoMD work offline?</summary><p>Yes. The desktop and Android apps work fully offline. The web app can be installed as a progressive web app and works offline after the first visit.</p></details>
+      <details><summary>Can OctavoMD render math and Mermaid diagrams?</summary><p>Yes. Math is rendered with KaTeX, and diagrams written in fenced <code>mermaid</code> code blocks are rendered as flowcharts, sequence diagrams and more.</p></details>
+      <details><summary>Does OctavoMD edit Markdown?</summary><p>No. OctavoMD is a viewer and reader. It watches the file on disk and refreshes automatically, so you can keep writing in your favorite editor.</p></details>
+      <details><summary>Does OctavoMD support right-to-left languages?</summary><p>Yes. Each paragraph picks its own direction, so Urdu and Arabic text displays correctly. The interface is available in English, Urdu, Arabic, Spanish, French, German, Chinese and Hindi.</p></details>
+      <details><summary>Why does Windows or macOS warn me when I open the installer?</summary><p>Early releases are not yet code-signed. On Windows choose More info, then Run anyway. On macOS right-click the app and choose Open.</p></details>
+    </div>
+  </section>
+  </main>
 </div>
 <footer><div class="wrap">© OctavoMD · <a href="https://github.com/ameen-ulhaq/octavomd">Source on GitHub</a> · <a href="https://github.com/ameen-ulhaq/octavomd/releases">All releases</a></div></footer>
 
