@@ -34,7 +34,7 @@ Linux needs: `libwebkit2gtk-4.1-dev libgtk-3-dev libayatana-appindicator3-dev li
 2. **Settings → Pages → Source: GitHub Actions.** The `Deploy site` workflow publishes `site/` at the root and the web app at `/app/`.
 3. Custom domain: Settings → Pages → Custom domain `octavomd.ameenulhaq.com` (the `site/CNAME` file already says so), tick *Enforce HTTPS*, and add a DNS record:
    `CNAME  octavomd  →  ameen-ulhaq.github.io`.
-4. Release: `git tag v1.0.0 && git push --tags`. The `Release` workflow builds Windows, macOS, Linux and Android, attaches them to a GitHub release and
+4. Release: `git tag v1.0.0 && git push --tags`. The `Release` workflow builds Windows, macOS, Linux and Android, adds version-less copies (e.g. `OctavoMD-windows-x64-setup.exe`) and publishes the release. The site links to `releases/latest/download/<name>`, so those links always download the newest version.
    publishes it. The site's download buttons read the latest release automatically.
 
 ## Before a public launch

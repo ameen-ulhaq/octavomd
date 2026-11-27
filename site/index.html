@@ -37,8 +37,7 @@ section{padding:64px 0}h2{font-size:30px;letter-spacing:-.02em;margin:0 0 8px}.s
 .dl .card{display:flex;flex-direction:column;gap:10px}.dl .card.me{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
 .dl h3{display:flex;align-items:center;gap:8px}.dl .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
 .dl a.f{font-size:13.5px;padding:6px 11px;border:1px solid var(--line);border-radius:8px;text-decoration:none;background:var(--bg);color:var(--fg)}
-.dl a.f:hover{border-color:var(--accent)}.dl a.f.off{opacity:.45;pointer-events:none}
-.badge{font-size:11px;background:var(--accent);color:#fff;border-radius:99px;padding:2px 8px;font-weight:600}
+.dl a.f:hover{border-color:var(--accent)}.badge{font-size:11px;background:var(--accent);color:#fff;border-radius:99px;padding:2px 8px;font-weight:600}
 .note{font-size:13px;color:var(--muted);margin-top:14px}
 footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--muted);font-size:14px}
 kbd{font:12px ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--line);border-radius:5px;padding:1px 6px;background:var(--panel)}
@@ -67,10 +66,10 @@ kbd{font:12px ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--line)
     <h2>Download</h2>
     <p class="sub" id="ver">Pick your platform. Installers are published on GitHub Releases.</p>
     <div class="dl" id="dl">
-      <div class="card" data-os="windows"><h3>Windows</h3><p class="muted">Windows 10 / 11</p><div class="links"><a class="f off" data-k="exe">Installer (.exe)</a><a class="f off" data-k="msi">.msi</a></div></div>
-      <div class="card" data-os="mac"><h3>macOS</h3><p class="muted">Apple Silicon &amp; Intel</p><div class="links"><a class="f off" data-k="dmg">Disk image (.dmg)</a></div></div>
-      <div class="card" data-os="linux"><h3>Linux</h3><p class="muted">x86-64</p><div class="links"><a class="f off" data-k="appimage">AppImage</a><a class="f off" data-k="deb">.deb</a><a class="f off" data-k="rpm">.rpm</a></div></div>
-      <div class="card" data-os="android"><h3>Android</h3><p class="muted">Android 7+</p><div class="links"><a class="f off" data-k="apk">APK</a></div></div>
+      <div class="card" data-os="windows"><h3>Windows</h3><p class="muted">Windows 10 / 11</p><div class="links"><a class="f" data-k="exe" href="https://github.com/ameen-ulhaq/octavomd/releases/latest/download/OctavoMD-windows-x64-setup.exe" download>Installer (.exe)</a><a class="f" data-k="msi" href="https://github.com/ameen-ulhaq/octavomd/releases/latest/download/OctavoMD-windows-x64.msi" download>.msi</a></div></div>
+      <div class="card" data-os="mac"><h3>macOS</h3><p class="muted">Apple Silicon &amp; Intel</p><div class="links"><a class="f" data-k="dmg" href="https://github.com/ameen-ulhaq/octavomd/releases/latest/download/OctavoMD-macos-universal.dmg" download>Disk image (.dmg)</a></div></div>
+      <div class="card" data-os="linux"><h3>Linux</h3><p class="muted">x86-64</p><div class="links"><a class="f" data-k="appimage" href="https://github.com/ameen-ulhaq/octavomd/releases/latest/download/OctavoMD-linux-x86_64.AppImage" download>AppImage</a><a class="f" data-k="deb" href="https://github.com/ameen-ulhaq/octavomd/releases/latest/download/OctavoMD-linux-amd64.deb" download>.deb</a><a class="f" data-k="rpm" href="https://github.com/ameen-ulhaq/octavomd/releases/latest/download/OctavoMD-linux-x86_64.rpm" download>.rpm</a></div></div>
+      <div class="card" data-os="android"><h3>Android</h3><p class="muted">Android 7+</p><div class="links"><a class="f" data-k="apk" href="https://github.com/ameen-ulhaq/octavomd/releases/latest/download/OctavoMD-android.apk" download>APK</a></div></div>
       <div class="card" data-os="web"><h3>Web <span class="badge">no install</span></h3><p class="muted">Any modern browser. Installable as an app.</p><div class="links"><a class="f" href="app/">Open OctavoMD</a></div></div>
     </div>
     <p class="note">Early releases are not code-signed yet, so Windows SmartScreen or macOS Gatekeeper may ask for confirmation on first launch (macOS: right-click → Open). iOS: coming later.</p>
@@ -100,17 +99,13 @@ kbd{font:12px ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--line)
   var names = { windows: "Windows", mac: "macOS", linux: "Linux", android: "Android", ios: "", web: "" };
   var prim = document.getElementById("primary"), hint = document.getElementById("primary-hint");
   if (os === "ios") { prim.textContent = "Open in browser"; prim.href = "app/"; hint.textContent = "iPhone & iPad: use the web app (Share → Add to Home Screen)"; }
+  var BASE = "https://github.com/" + REPO + "/releases/latest/download/";
+  var FILES = { windows: "OctavoMD-windows-x64-setup.exe", mac: "OctavoMD-macos-universal.dmg", linux: "OctavoMD-linux-x86_64.AppImage", android: "OctavoMD-android.apk" };
+  if (FILES[os]) { prim.href = BASE + FILES[os]; prim.setAttribute("download", ""); prim.textContent = "Download for " + names[os]; }
   fetch("https://api.github.com/repos/" + REPO + "/releases/latest").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (rel) {
-    var pick = { exe: /-setup\.exe$/i, msi: /\.msi$/i, dmg: /\.dmg$/i, appimage: /\.AppImage$/i, deb: /\.deb$/i, rpm: /\.rpm$/i, apk: /\.apk$/i };
-    var found = {};
-    rel.assets.forEach(function (a) { for (var k in pick) if (pick[k].test(a.name) && !found[k]) found[k] = a.browser_download_url; });
-    document.querySelectorAll("#dl a[data-k]").forEach(function (a) { var u = found[a.dataset.k]; if (u) { a.href = u; a.classList.remove("off"); } });
-    document.getElementById("ver").textContent = "Latest version " + rel.tag_name + " · installers are published on GitHub Releases.";
-    var first = { windows: "exe", mac: "dmg", linux: "appimage", android: "apk" }[os];
-    if (first && found[first]) { prim.href = found[first]; prim.textContent = "Download for " + names[os]; hint.textContent = "Version " + rel.tag_name + " · Free · No account · Works offline"; }
-  }).catch(function () {
-    document.querySelectorAll("#dl a[data-k]").forEach(function (a) { a.href = "https://github.com/" + REPO + "/releases/latest"; a.classList.remove("off"); });
-  });
+    document.getElementById("ver").textContent = "Latest version " + rel.tag_name + " · direct downloads, always the newest release.";
+    if (FILES[os]) hint.textContent = "Version " + rel.tag_name + " · Free · No account · Works offline";
+  }).catch(function () {});
 })();
 </script>
 </body>

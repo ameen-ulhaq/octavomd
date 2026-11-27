@@ -101,6 +101,22 @@ jobs:
     if: ${{ always() && needs.desktop.result == 'success' }}
     runs-on: ubuntu-latest
     steps:
-      - name: Publish the release (makes the website's download buttons live)
+      - name: Add version-less copies so /releases/latest/download/<name> never changes
+        env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}", GH_REPO: "${{ github.repository }}" }
+        run: |
+          mkdir dl && cd dl
+          gh release download "$GITHUB_REF_NAME" --pattern '*-setup.exe' --pattern '*.msi' --pattern '*.dmg' --pattern '*.AppImage' --pattern '*.deb' --pattern '*.rpm' --pattern '*.apk'
+          ls -la
+          pick() { f=$(ls $1 2>/dev/null | head -1); [ -n "$f" ] && cp "$f" "stable/$2" || echo "missing: $1"; }
+          mkdir stable
+          pick '*-setup.exe'  OctavoMD-windows-x64-setup.exe
+          pick '*.msi'        OctavoMD-windows-x64.msi
+          pick '*.dmg'        OctavoMD-macos-universal.dmg
+          pick '*.AppImage'   OctavoMD-linux-x86_64.AppImage
+          pick '*.deb'        OctavoMD-linux-amd64.deb
+          pick '*.rpm'        OctavoMD-linux-x86_64.rpm
+          pick '*android.apk' OctavoMD-android.apk
+          gh release upload "$GITHUB_REF_NAME" stable/* --clobber
+      - name: Publish the release (makes the download buttons live)
         env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}", GH_REPO: "${{ github.repository }}" }
         run: gh release edit "$GITHUB_REF_NAME" --draft=false
