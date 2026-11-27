@@ -55,6 +55,9 @@ export default function App() {
     r.dataset.width = s.width; r.dataset.font = s.font;
   }, [theme, lang, s.fontSize, s.width, s.font]);
 
+  // the outline belongs to the active document: clear it when the tab closes or changes
+  useEffect(() => { setHeadings([]); }, [activeId]);
+
   useEffect(() => { setWindowTitle(active ? `${active.name} — OctavoMD` : "OctavoMD"); }, [active?.name]);
 
   // ---------- opening ----------
