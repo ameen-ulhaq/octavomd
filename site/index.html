@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OctavoMD — the Markdown viewer for every platform</title>
+<meta name="description" content="OctavoMD is a fast, private Markdown viewer for Windows, macOS, Linux, Android and the web. GitHub-flavored Markdown, math, Mermaid diagrams, tabs, folders, search and live reload. Files never leave your device.">
+<meta property="og:title" content="OctavoMD — Markdown viewer for every platform">
+<meta property="og:description" content="Fast, private, offline. Windows, macOS, Linux, Android and web.">
+<meta property="og:image" content="assets/shot-light.webp">
+<meta name="theme-color" content="#4f46e5">
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+<style>
+:root{--bg:#fff;--fg:#14161a;--muted:#5c6470;--line:#e4e7ec;--panel:#f6f7f9;--accent:#4f46e5;--accent2:#0ea5e9}
+@media (prefers-color-scheme:dark){:root{--bg:#0d0f13;--fg:#eef0f4;--muted:#9aa3b2;--line:#252a33;--panel:#14171d;--accent:#818cf8}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+nav{display:flex;align-items:center;gap:18px;padding:18px 0}nav .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--fg);text-decoration:none}
+nav .brand img{width:28px;height:28px}nav .sp{flex:1}nav a.l{color:var(--muted);text-decoration:none;font-size:14.5px}nav a.l:hover{color:var(--fg)}
+.hero{text-align:center;padding:56px 0 30px}
+.hero h1{font-size:clamp(34px,6vw,60px);line-height:1.08;letter-spacing:-.03em;margin:0 0 16px}
+.hero h1 span{background:linear-gradient(120deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:19px;color:var(--muted);max-width:640px;margin:0 auto 28px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:11px;font-weight:600;text-decoration:none;border:1px solid var(--line);color:var(--fg);background:var(--panel)}
+.btn:hover{border-color:var(--accent)}.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.hint{margin-top:14px;color:var(--muted);font-size:13.5px}
+.shot{margin:38px auto 0;border-radius:14px;border:1px solid var(--line);box-shadow:0 30px 80px -30px rgba(40,40,120,.45);overflow:hidden;max-width:980px}
+.shot img{display:block;width:100%;height:auto}
+.shot .dark{display:none}@media (prefers-color-scheme:dark){.shot .light{display:none}.shot .dark{display:block}}
+section{padding:64px 0}h2{font-size:30px;letter-spacing:-.02em;margin:0 0 8px}.sub{color:var(--muted);margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--panel)}
+.card h3{margin:0 0 6px;font-size:16.5px}.card p{margin:0;color:var(--muted);font-size:14.5px}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.dl .card{display:flex;flex-direction:column;gap:10px}.dl .card.me{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.dl h3{display:flex;align-items:center;gap:8px}.dl .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.dl a.f{font-size:13.5px;padding:6px 11px;border:1px solid var(--line);border-radius:8px;text-decoration:none;background:var(--bg);color:var(--fg)}
+.dl a.f:hover{border-color:var(--accent)}.dl a.f.off{opacity:.45;pointer-events:none}
+.badge{font-size:11px;background:var(--accent);color:#fff;border-radius:99px;padding:2px 8px;font-weight:600}
+.note{font-size:13px;color:var(--muted);margin-top:14px}
+footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--muted);font-size:14px}
+kbd{font:12px ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--line);border-radius:5px;padding:1px 6px;background:var(--panel)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="brand" href="./"><img src="assets/icon.svg" alt="">OctavoMD</a><span class="sp"></span>
+    <a class="l" href="#download">Download</a><a class="l" href="#features">Features</a><a class="l" href="app/">Web app</a>
+    <a class="l" href="https://github.com/ameen-ulhaq/octavomd">GitHub</a>
+  </nav>
+
+  <header class="hero">
+    <h1>Read Markdown <span>beautifully</span>,<br>on every device.</h1>
+    <p class="lead">A fast, private Markdown viewer for Windows, macOS, Linux, Android and the web. Open a file or a whole folder and get instant, GitHub-quality rendering. Nothing is uploaded.</p>
+    <div class="cta">
+      <a class="btn pri" id="primary" href="#download">Download</a>
+      <a class="btn" href="app/">Open in browser</a>
+    </div>
+    <div class="hint" id="primary-hint">Free · No account · Works offline</div>
+    <div class="shot"><img class="light" src="assets/shot-light.webp" alt="OctavoMD showing a Markdown document with math, a table and a diagram" width="1360" height="820"><img class="dark" src="assets/shot-dark.webp" alt="OctavoMD in dark mode" width="1360" height="820"></div>
+  </header>
+
+  <section id="download">
+    <h2>Download</h2>
+    <p class="sub" id="ver">Pick your platform. Installers are published on GitHub Releases.</p>
+    <div class="dl" id="dl">
+      <div class="card" data-os="windows"><h3>Windows</h3><p class="muted">Windows 10 / 11</p><div class="links"><a class="f off" data-k="exe">Installer (.exe)</a><a class="f off" data-k="msi">.msi</a></div></div>
+      <div class="card" data-os="mac"><h3>macOS</h3><p class="muted">Apple Silicon &amp; Intel</p><div class="links"><a class="f off" data-k="dmg">Disk image (.dmg)</a></div></div>
+      <div class="card" data-os="linux"><h3>Linux</h3><p class="muted">x86-64</p><div class="links"><a class="f off" data-k="appimage">AppImage</a><a class="f off" data-k="deb">.deb</a><a class="f off" data-k="rpm">.rpm</a></div></div>
+      <div class="card" data-os="android"><h3>Android</h3><p class="muted">Android 7+</p><div class="links"><a class="f off" data-k="apk">APK</a></div></div>
+      <div class="card" data-os="web"><h3>Web <span class="badge">no install</span></h3><p class="muted">Any modern browser. Installable as an app.</p><div class="links"><a class="f" href="app/">Open OctavoMD</a></div></div>
+    </div>
+    <p class="note">Early releases are not code-signed yet, so Windows SmartScreen or macOS Gatekeeper may ask for confirmation on first launch (macOS: right-click → Open). iOS: coming later.</p>
+  </section>
+
+  <section id="features">
+    <h2>Everything a reader needs</h2>
+    <p class="sub">Built for people who read a lot of Markdown: docs, READMEs, notes and AI-generated reports.</p>
+    <div class="grid">
+      <div class="card"><h3>GitHub-flavored</h3><p>Tables, task lists, footnotes, alerts, front-matter and 190+ code languages.</p></div>
+      <div class="card"><h3>Math &amp; diagrams</h3><p>KaTeX equations and Mermaid flowcharts render right in the page.</p></div>
+      <div class="card"><h3>Folders &amp; tabs</h3><p>Open a whole docs folder, follow links between files, jump with <kbd>Ctrl/⌘ K</kbd>.</p></div>
+      <div class="card"><h3>Live reload</h3><p>Edit in your editor; OctavoMD updates as you save.</p></div>
+      <div class="card"><h3>Private by design</h3><p>Runs locally. Files are never uploaded and output is sanitized.</p></div>
+      <div class="card"><h3>For everyone</h3><p>Right-to-left paragraphs (Urdu, Arabic), 8 interface languages, light / dark / sepia.</p></div>
+    </div>
+  </section>
+</div>
+<footer><div class="wrap">© OctavoMD · <a href="https://github.com/ameen-ulhaq/octavomd">Source on GitHub</a> · <a href="https://github.com/ameen-ulhaq/octavomd/releases">All releases</a></div></footer>
+
+<script>
+(function () {
+  var REPO = "ameen-ulhaq/octavomd";
+  var ua = navigator.userAgent || "", pf = navigator.platform || "";
+  var os = /Android/i.test(ua) ? "android" : /iPhone|iPad|iPod/i.test(ua) ? "ios" : /Win/i.test(pf) ? "windows" : /Mac/i.test(pf) ? "mac" : /Linux|X11/i.test(pf + ua) ? "linux" : "web";
+  var mine = document.querySelector('[data-os="' + os + '"]'); if (mine) mine.classList.add("me");
+  var names = { windows: "Windows", mac: "macOS", linux: "Linux", android: "Android", ios: "", web: "" };
+  var prim = document.getElementById("primary"), hint = document.getElementById("primary-hint");
+  if (os === "ios") { prim.textContent = "Open in browser"; prim.href = "app/"; hint.textContent = "iPhone & iPad: use the web app (Share → Add to Home Screen)"; }
+  fetch("https://api.github.com/repos/" + REPO + "/releases/latest").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (rel) {
+    var pick = { exe: /-setup\.exe$/i, msi: /\.msi$/i, dmg: /\.dmg$/i, appimage: /\.AppImage$/i, deb: /\.deb$/i, rpm: /\.rpm$/i, apk: /\.apk$/i };
+    var found = {};
+    rel.assets.forEach(function (a) { for (var k in pick) if (pick[k].test(a.name) && !found[k]) found[k] = a.browser_download_url; });
+    document.querySelectorAll("#dl a[data-k]").forEach(function (a) { var u = found[a.dataset.k]; if (u) { a.href = u; a.classList.remove("off"); } });
+    document.getElementById("ver").textContent = "Latest version " + rel.tag_name + " · installers are published on GitHub Releases.";
+    var first = { windows: "exe", mac: "dmg", linux: "appimage", android: "apk" }[os];
+    if (first && found[first]) { prim.href = found[first]; prim.textContent = "Download for " + names[os]; hint.textContent = "Version " + rel.tag_name + " · Free · No account · Works offline"; }
+  }).catch(function () {
+    document.querySelectorAll("#dl a[data-k]").forEach(function (a) { a.href = "https://github.com/" + REPO + "/releases/latest"; a.classList.remove("off"); });
+  });
+})();
+</script>
+</body>
+</html>

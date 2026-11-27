@@ -1,0 +1,44 @@
+{
+  "name": "octavomd",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:web": "vite build --base ./ --outDir site-dist/app --emptyOutDir",
+    "dev:web": "vite",
+    "tauri": "tauri"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2",
+    "@tauri-apps/plugin-dialog": "^2",
+    "@tauri-apps/plugin-fs": "^2",
+    "@tauri-apps/plugin-opener": "^2",
+    "dompurify": "^3",
+    "katex": "^0.16",
+    "mermaid": "^11",
+    "react": "^18",
+    "react-dom": "^18",
+    "rehype-highlight": "^7",
+    "rehype-katex": "^7",
+    "rehype-raw": "^7",
+    "rehype-slug": "^6",
+    "rehype-stringify": "^10",
+    "remark-frontmatter": "^5",
+    "remark-gfm": "^4",
+    "remark-math": "^6",
+    "remark-parse": "^11",
+    "remark-rehype": "^11",
+    "unified": "^11"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2",
+    "@types/dompurify": "^3",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "@vitejs/plugin-react": "^4",
+    "typescript": "^5",
+    "vite": "^5"
+  }
+}
