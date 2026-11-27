@@ -144,6 +144,8 @@ jobs:
         run: |
           mkdir dl && cd dl
           gh release download "$TAG" --pattern '*-setup.exe' --pattern '*.msi' --pattern '*.dmg' --pattern '*.AppImage' --pattern '*.deb' --pattern '*.rpm' --pattern '*.apk'
+          # drop stable copies left by earlier runs so only the freshly built files are used
+          rm -f OctavoMD-windows-x64-setup.exe OctavoMD-windows-x64.msi OctavoMD-macos-universal.dmg OctavoMD-linux-x86_64.AppImage OctavoMD-linux-amd64.deb OctavoMD-linux-x86_64.rpm OctavoMD-android.apk
           ls -la
           pick() { f=$(ls $1 2>/dev/null | head -1); [ -n "$f" ] && cp "$f" "stable/$2" || echo "missing: $1"; }
           mkdir stable
