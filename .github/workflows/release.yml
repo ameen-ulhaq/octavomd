@@ -105,11 +105,13 @@ jobs:
       - run: npx tauri android init
       - name: Build APK (signed if keystore secrets exist, otherwise debug-signed so it still installs)
         env:
-          NDK_HOME: ${{ env.ANDROID_HOME }}/ndk/27.0.12077973
           KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           KS_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
         run: |
+          export ANDROID_HOME="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          export NDK_HOME="$ANDROID_HOME/ndk/27.0.12077973"
+          ls "$NDK_HOME" > /dev/null
           VERSION=${TAG#v}
           OUT="OctavoMD_${VERSION}_android.apk"
           OUTDIR=src-tauri/gen/android/app/build/outputs/apk/universal
