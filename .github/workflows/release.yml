@@ -3,9 +3,17 @@ on:
   push:
     tags: ["v*"]
   workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing tag to (re)build and attach installers to, e.g. v1.0.0"
+        required: false
+        type: string
 
 permissions:
   contents: write
+
+env:
+  TAG: ${{ inputs.tag || github.ref_name }}
 
 jobs:
   desktop:
@@ -22,6 +30,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
+        with: { ref: "${{ inputs.tag || github.ref }}" }
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - uses: dtolnay/rust-toolchain@stable
@@ -35,19 +44,32 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev libayatana-appindicator3-dev librsvg2-dev patchelf
       - run: npm ci
-      - uses: tauri-apps/tauri-action@v0
+      # Optional macOS signing. Unset secrets arrive as empty strings and Tauri would still try to sign
+      # with them, so export the variables only when a certificate is really configured.
+      - name: Enable macOS signing (only if secrets exist)
+        if: matrix.os == 'macos-latest'
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # Optional code signing. Without these the installers still build, but Windows/macOS warn on first run.
           APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
           APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
           APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
           APPLE_ID: ${{ secrets.APPLE_ID }}
           APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          if [ -n "$APPLE_CERTIFICATE" ] && [ -n "$APPLE_CERTIFICATE_PASSWORD" ] && [ -n "$APPLE_SIGNING_IDENTITY" ]; then
+            for v in APPLE_CERTIFICATE APPLE_CERTIFICATE_PASSWORD APPLE_SIGNING_IDENTITY APPLE_ID APPLE_PASSWORD APPLE_TEAM_ID; do
+              [ -n "${!v}" ] && echo "$v=${!v}" >> "$GITHUB_ENV"
+            done
+            echo "Signing enabled"
+          else
+            echo "No signing certificate configured; building unsigned"
+          fi
+      - uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          tagName: ${{ github.ref_name }}
-          releaseName: "OctavoMD ${{ github.ref_name }}"
+          tagName: ${{ inputs.tag || github.ref_name }}
+          releaseName: "OctavoMD ${{ inputs.tag || github.ref_name }}"
           releaseBody: "Download the installer for your platform below, or use the web app at https://octavomd.ameenulhaq.com/app/"
           releaseDraft: false
           args: ${{ matrix.args }}
@@ -78,7 +100,7 @@ jobs:
           KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           KS_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
         run: |
-          VERSION=${GITHUB_REF_NAME#v}
+          VERSION=${TAG#v}
           OUT="OctavoMD_${VERSION}_android.apk"
           OUTDIR=src-tauri/gen/android/app/build/outputs/apk/universal
           if [ -n "$KEYSTORE_B64" ]; then
@@ -94,7 +116,7 @@ jobs:
           echo "APK_FILE=$OUT" >> "$GITHUB_ENV"
       - name: Attach APK to the release
         env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
-        run: gh release upload "$GITHUB_REF_NAME" "$APK_FILE" --clobber
+        run: gh release upload "$TAG" "$APK_FILE" --clobber
 
   stable-names:
     needs: [desktop, android]
@@ -105,7 +127,7 @@ jobs:
         env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}", GH_REPO: "${{ github.repository }}" }
         run: |
           mkdir dl && cd dl
-          gh release download "$GITHUB_REF_NAME" --pattern '*-setup.exe' --pattern '*.msi' --pattern '*.dmg' --pattern '*.AppImage' --pattern '*.deb' --pattern '*.rpm' --pattern '*.apk'
+          gh release download "$TAG" --pattern '*-setup.exe' --pattern '*.msi' --pattern '*.dmg' --pattern '*.AppImage' --pattern '*.deb' --pattern '*.rpm' --pattern '*.apk'
           ls -la
           pick() { f=$(ls $1 2>/dev/null | head -1); [ -n "$f" ] && cp "$f" "stable/$2" || echo "missing: $1"; }
           mkdir stable
@@ -116,4 +138,4 @@ jobs:
           pick '*.deb'        OctavoMD-linux-amd64.deb
           pick '*.rpm'        OctavoMD-linux-x86_64.rpm
           pick '*android.apk' OctavoMD-android.apk
-          gh release upload "$GITHUB_REF_NAME" stable/* --clobber
+          gh release upload "$TAG" stable/* --clobber
