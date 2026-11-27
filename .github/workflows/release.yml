@@ -103,7 +103,7 @@ jobs:
           yes | "$SDKM" --licenses > /dev/null || true
           "$SDKM" "ndk;27.0.12077973" "platforms;android-34" "build-tools;34.0.0"
       - run: npx tauri android init
-      - name: Build APK (signed if keystore secrets exist, otherwise debug-signed so it still installs)
+      - name: Build release APK (your keystore if secrets exist, otherwise a throwaway CI key)
         env:
           KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
@@ -117,14 +117,18 @@ jobs:
           OUTDIR=src-tauri/gen/android/app/build/outputs/apk/universal
           if [ -n "$KEYSTORE_B64" ]; then
             echo "$KEYSTORE_B64" | base64 -d > release.keystore
-            npx tauri android build --apk
-            APK=$(ls $OUTDIR/release/*.apk | head -1)
-            "$ANDROID_HOME/build-tools/34.0.0/zipalign" -p -f 4 "$APK" aligned.apk
-            "$ANDROID_HOME/build-tools/34.0.0/apksigner" sign --ks release.keystore --ks-pass pass:"$KS_PASS" --ks-key-alias "$KS_ALIAS" --key-pass pass:"$KS_PASS" --out "$OUT" aligned.apk
           else
-            npx tauri android build --apk --debug
-            cp "$(ls $OUTDIR/debug/*.apk | head -1)" "$OUT"
+            # No keystore secrets: sign with a throwaway key so the APK still installs.
+            # Updates over an earlier install need the SAME key, so add the keystore secrets for real releases.
+            KS_PASS=octavomd-ci; KS_ALIAS=octavomd
+            keytool -genkeypair -keystore release.keystore -storepass "$KS_PASS" -keypass "$KS_PASS" -alias "$KS_ALIAS" \
+              -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=OctavoMD, O=OctavoMD, C=PK"
           fi
+          npx tauri android build --apk
+          APK=$(ls $OUTDIR/release/*.apk | head -1)
+          "$ANDROID_HOME/build-tools/34.0.0/zipalign" -p -f 4 "$APK" aligned.apk
+          "$ANDROID_HOME/build-tools/34.0.0/apksigner" sign --ks release.keystore --ks-pass pass:"$KS_PASS" --ks-key-alias "$KS_ALIAS" --key-pass pass:"$KS_PASS" --out "$OUT" aligned.apk
+          ls -la "$OUT"
           echo "APK_FILE=$OUT" >> "$GITHUB_ENV"
       - name: Attach APK to the release
         env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
