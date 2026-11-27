@@ -8,6 +8,11 @@ on:
         description: "Existing tag to (re)build and attach installers to, e.g. v1.0.0"
         required: false
         type: string
+      android_only:
+        description: "Skip the desktop builds (re-run only Android + stable names)"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -17,6 +22,7 @@ env:
 
 jobs:
   desktop:
+    if: ${{ !inputs.android_only }}
     strategy:
       fail-fast: false
       matrix:
@@ -76,6 +82,7 @@ jobs:
 
   android:
     needs: desktop
+    if: ${{ !cancelled() && (needs.desktop.result == 'success' || needs.desktop.result == 'skipped') }}
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
@@ -83,7 +90,6 @@ jobs:
         with: { node-version: 22, cache: npm }
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
-      - uses: android-actions/setup-android@v3
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: aarch64-linux-android,armv7-linux-androideabi,i686-linux-android,x86_64-linux-android
@@ -91,7 +97,11 @@ jobs:
         with: { workspaces: "src-tauri -> target" }
       - run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev librsvg2-dev patchelf
       - run: npm ci
-      - run: sdkmanager "ndk;27.0.12077973" "platforms;android-34" "build-tools;34.0.0"
+      - name: Install NDK, platform and build-tools (SDK is preinstalled on the runner)
+        run: |
+          SDKM=$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | sort -V | tail -1)
+          yes | "$SDKM" --licenses > /dev/null || true
+          "$SDKM" "ndk;27.0.12077973" "platforms;android-34" "build-tools;34.0.0"
       - run: npx tauri android init
       - name: Build APK (signed if keystore secrets exist, otherwise debug-signed so it still installs)
         env:
@@ -120,7 +130,7 @@ jobs:
 
   stable-names:
     needs: [desktop, android]
-    if: ${{ always() && needs.desktop.result == 'success' }}
+    if: ${{ always() && (needs.desktop.result == 'success' || needs.desktop.result == 'skipped') }}
     runs-on: ubuntu-latest
     steps:
       - name: Add version-less copies so /releases/latest/download/<name> never changes
